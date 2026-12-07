@@ -1,0 +1,96 @@
+@import "tailwindcss";
+
+/* Design Tokens - SalvaRango */
+@theme {
+  /* Paleta Solicitada */
+  --color-primary: #12372A;
+  --color-primary-dark: #0B221A;
+  --color-primary-light: #1b4d3b;
+  
+  --color-secondary: #43A047;
+  --color-secondary-hover: #388E3C;
+  --color-secondary-light: #E8F5E9;
+  
+  --color-accent: #E65100;
+  --color-accent-hover: #BF360C;
+  --color-accent-soft: #FF9800;
+  --color-accent-light: #FFF3E0;
+
+  --color-bg: #FBF8F2;
+  --color-surface: #FFFFFF;
+  --color-surface-hover: #F8F5EE;
+  
+  --color-text-primary: #1C2826;
+  --color-text-secondary: #5F6D69;
+  --color-text-muted: #8E9B97;
+  
+  --color-border: #E8E3D8;
+  --color-danger: #D32F2F;
+  --color-danger-light: #FFEBEE;
+  
+  /* Tipografia */
+  --font-body: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  --font-display: 'Outfit', 'Plus Jakarta Sans', sans-serif;
+  
+  /* Raios */
+  --radius-sm: 8px;
+  --radius-md: 14px;
+  --radius-lg: 20px;
+  --radius-full: 9999px;
+}
+
+/* Variáveis de Sombra e Transição (mantidas no :root, pois não geram classes utilitárias automaticamente) */
+:root {
+  --shadow-sm: 0 2px 8px rgba(18, 55, 42, 0.05);
+  --shadow-md: 0 8px 24px rgba(18, 55, 42, 0.08);
+  --shadow-lg: 0 16px 36px rgba(18, 55, 42, 0.12);
+  --shadow-accent: 0 8px 20px rgba(230, 81, 0, 0.25);
+  --transition: all 0.22s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* ATENÇÃO: Removi o reset `* { margin: 0; padding: 0; }` 
+   porque o Tailwind já faz isso e a duplicação estava quebrando o layout. */
+
+body {
+  font-family: var(--font-body);
+  background-color: var(--color-bg);
+  color: var(--color-text-primary);
+  min-height: 100vh;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-display);
+  color: var(--color-primary);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+button, input, select, textarea {
+  font-family: inherit;
+}
+
+/* Glassmorphism Utilities */
+.glass {
+  background: rgba(255, 255, 255, 0.85);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.6);
+}
+
+/* Scrollbar Personalizada */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: var(--color-bg);
+}
+::-webkit-scrollbar-thumb {
+  background: #D5CEBE;
+  border-radius: var(--radius-full);
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #B8B0A0;
+}
