@@ -150,4 +150,5 @@ A API é protegida por tokens JWT. Todos os endpoints exceto autenticação/regi
 * **Conteinerização com Docker:** Criação de `Dockerfile` para backend e frontend e `docker-compose.yml` para orquestrar a aplicação junto ao MySQL.
 * **Testes de Integração e CI/CD:** Implementação de testes automatizados de integração e configuração de pipeline de CI/CD (GitHub Actions) para validação contínua.
 * **Receitas com IA:** Finalização da integração com o **Spring AI (Google GenAI / Gemini)** para sugerir receitas personalizadas com base nos alimentos próximos do vencimento.
+* **Melhorias de Design e UX:** Organizar um menu lateral com menu para futuras implementações como as receitas com IA e um gráfico com overview das atividades do usuário no sistema.
 
