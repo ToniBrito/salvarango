@@ -54,7 +54,36 @@ Antes de iniciar, certifique-se de ter instalado em sua máquina:
 
 ---
 
-## 🚀 Como Iniciar a Aplicação
+## 🐳 Como Iniciar com Docker (Backend + MySQL)
+
+Com o Docker, você não precisa ter **Java**, **Maven** ou **MySQL** instalados na máquina:
+
+1. **Crie o arquivo `.env` na raiz** copiando o `.env.example`:
+   ```env
+   DB_USER=seu_usuario_aqui
+   DB_PASSWORD=sua_senha_aqui
+   JWT_SECRET=sua_chave_secreta_aqui
+   ```
+   *(Importante: não use `DB_USER=root`, pois a imagem do MySQL reserva o `root` para `MYSQL_ROOT_PASSWORD`.)*
+
+2. **Suba os containers** na raiz do projeto:
+   ```powershell
+   docker compose up --build
+   ```
+   - O **MySQL** ficará acessível na porta `3307` (para evitar conflito com um MySQL local na `3306`).
+   - O **Backend** subirá em `http://localhost:8080`.
+
+3. **Inicie o Frontend** (requer Node.js 20+):
+   ```bash
+   cd frontend
+   npm install
+   npm run dev
+   ```
+   - O **Frontend** ficará acessível em `http://localhost:5173`.
+
+---
+
+## 🚀 Como Iniciar Sem Docker (Manual)
 
 ### 1. Configurar o Banco de Dados (MySQL)
 Crie o banco de dados no seu MySQL:
@@ -147,7 +176,6 @@ A API é protegida por tokens JWT. Todos os endpoints exceto autenticação/regi
 
 ## 🗺️ Próximos Passos
 
-* **Conteinerização com Docker:** Criação de `Dockerfile` para backend e frontend e `docker-compose.yml` para orquestrar a aplicação junto ao MySQL.
 * **Testes de Integração e CI/CD:** Implementação de testes automatizados de integração e configuração de pipeline de CI/CD (GitHub Actions) para validação contínua.
 * **Receitas com IA:** Finalização da integração com o **Spring AI (Google GenAI / Gemini)** para sugerir receitas personalizadas com base nos alimentos próximos do vencimento.
 * **Melhorias de Design e UI/UX:** Organizar um menu lateral com menu para futuras implementações como as receitas com IA e um gráfico com overview das atividades do usuário no sistema.
