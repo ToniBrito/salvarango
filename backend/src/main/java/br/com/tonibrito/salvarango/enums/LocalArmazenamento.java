@@ -1,4 +1,4 @@
-package br.com.tonibrito.salvarango.models;
+package br.com.tonibrito.salvarango.enums;
 
 public enum LocalArmazenamento {
     GELADEIRA,

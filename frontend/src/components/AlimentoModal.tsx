@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { X, Save, Refrigerator, Package } from 'lucide-react';
-import type { Alimento, AlimentoFormData, LocalArmazenamento } from '../types';
+import type { Alimento, AlimentoFormData, LocalArmazenamento, UnidadeMedida } from '../types';
 import { CATEGORIAS } from '../data/categorias';
 import { IconButton } from './ui/icon-button';
 import { Button } from './ui/button';
@@ -24,7 +24,7 @@ export const AlimentoModal: React.FC<AlimentoModalProps> = ({
 }) => {
   const [nome, setNome] = useState('');
   const [quantidade, setQuantidade] = useState<number | ''>('');
-  const [unidadeMedida, setUnidadeMedida] = useState('un');
+  const [unidadeMedida, setUnidadeMedida] = useState<UnidadeMedida>('UN');
   const [dataValidade, setDataValidade] = useState('');
   const [localArmazenamento, setLocalArmazenamento] = useState<LocalArmazenamento>(abaAtivaPadrao);
   const [categoria, setCategoria] = useState('Outros');
@@ -47,7 +47,7 @@ export const AlimentoModal: React.FC<AlimentoModalProps> = ({
     } else {
       setNome('');
       setQuantidade(1);
-      setUnidadeMedida('un');
+      setUnidadeMedida('UN');
       const proximaSemana = new Date();
       proximaSemana.setDate(proximaSemana.getDate() + 7);
       setDataValidade(proximaSemana.toISOString().split('T')[0]);
@@ -224,15 +224,13 @@ export const AlimentoModal: React.FC<AlimentoModalProps> = ({
                 id="select-unidade"
                 className="w-full rounded-[var(--radius-sm)] border border-border bg-[#FAFAFA] px-3.5 py-3 text-[0.95rem] text-text-primary transition-all duration-200 focus:border-secondary focus:bg-white focus:outline-none focus:ring-[3px] focus:ring-secondary/15"
                 value={unidadeMedida}
-                onChange={(e) => setUnidadeMedida(e.target.value)}
+                onChange={(e) => setUnidadeMedida(e.target.value as UnidadeMedida)}
               >
-                <option value="un">un (unidades)</option>
-                <option value="kg">kg (quilos)</option>
-                <option value="g">g (gramas)</option>
-                <option value="l">L (litros)</option>
-                <option value="ml">ml (mililitros)</option>
-                <option value="pct">pct (pacote)</option>
-                <option value="cx">cx (caixa)</option>
+                <option value="UN">un (unidades)</option>
+                <option value="KG">kg (quilos)</option>
+                <option value="G">g (gramas)</option>
+                <option value="L">L (litros)</option>
+                <option value="ML">ml (mililitros)</option>
               </select>
             </div>
           </div>
