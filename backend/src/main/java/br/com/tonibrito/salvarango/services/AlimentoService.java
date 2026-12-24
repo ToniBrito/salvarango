@@ -61,7 +61,7 @@ public class AlimentoService {
         alimento.setUnidadeMedida(dto.unidadeMedida());
         alimento.setDataValidade(dto.dataValidade());
         alimento.setCategoria(dto.categoria() != null && !dto.categoria().isBlank() ? dto.categoria() : "Outros");
-        alimento.setLocalArmazenamento(dto.localArmazenamento() != null ? dto.localArmazenamento() : br.com.tonibrito.salvarango.models.LocalArmazenamento.GELADEIRA);
+        alimento.setLocalArmazenamento(dto.localArmazenamento() != null ? dto.localArmazenamento() : br.com.tonibrito.salvarango.enums.LocalArmazenamento.GELADEIRA);
         alimento.setUsuario(usuario);
 
         Alimento salvo = repository.save(alimento);

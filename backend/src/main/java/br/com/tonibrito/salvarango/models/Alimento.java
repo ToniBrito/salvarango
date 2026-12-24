@@ -1,5 +1,7 @@
 package br.com.tonibrito.salvarango.models;
 
+import br.com.tonibrito.salvarango.enums.LocalArmazenamento;
+import br.com.tonibrito.salvarango.enums.UnidadeMedida;
 import jakarta.persistence.*;
 import lombok.Getter;
 import lombok.Setter;
@@ -26,8 +28,9 @@ public class Alimento {
     @Column(nullable = false)
     private Double quantidade;
 
+    @Enumerated(EnumType.STRING)
     @Column(name = "unidade_medida", nullable = false, length = 20)
-    private String unidadeMedida; // Ex: "kg", "unidades", "ml"
+    private UnidadeMedida unidadeMedida = UnidadeMedida.UN;
 
     @Column(name = "data_validade", nullable = false)
     private LocalDate dataValidade;

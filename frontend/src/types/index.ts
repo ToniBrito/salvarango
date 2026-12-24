@@ -1,10 +1,11 @@
 export type LocalArmazenamento = 'GELADEIRA' | 'DESPENSA';
+export type UnidadeMedida = 'UN' | 'G' | 'KG' | 'ML' | 'L';
 
 export interface Alimento {
   id: number;
   nome: string;
   quantidade: number;
-  unidadeMedida: string;
+  unidadeMedida: UnidadeMedida;
   dataValidade: string; // YYYY-MM-DD
   categoria: string;
   localArmazenamento: LocalArmazenamento;
@@ -15,7 +16,7 @@ export interface Alimento {
 export interface AlimentoFormData {
   nome: string;
   quantidade: number | '';
-  unidadeMedida: string;
+  unidadeMedida: UnidadeMedida;
   dataValidade: string;
   categoria: string;
   localArmazenamento: LocalArmazenamento;

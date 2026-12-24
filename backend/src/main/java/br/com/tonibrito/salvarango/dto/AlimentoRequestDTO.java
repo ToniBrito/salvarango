@@ -1,6 +1,7 @@
 package br.com.tonibrito.salvarango.dto;
 
-import br.com.tonibrito.salvarango.models.LocalArmazenamento;
+import br.com.tonibrito.salvarango.enums.LocalArmazenamento;
+import br.com.tonibrito.salvarango.enums.UnidadeMedida;
 import jakarta.validation.constraints.FutureOrPresent;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
@@ -15,8 +16,8 @@ public record AlimentoRequestDTO(
         @Positive(message = "A quantidade deve ser maior que zero.")
         Double quantidade,
 
-        @NotBlank(message = "A unidade de medida é obrigatória (ex: kg, g, un, ml, l).")
-        String unidadeMedida,
+        @NotNull(message = "A unidade de medida é obrigatória (UN, G, KG, ML, L).")
+        UnidadeMedida unidadeMedida,
 
         @NotNull(message = "A data de validade é obrigatória.")
         @FutureOrPresent(message = "A data de validade não pode ser retroativa.")
